@@ -1,54 +1,8 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zaka Social App</title>
-<style>
-body{font-family:Arial;background:#f0f2f5;margin:0;padding:20px;text-align:center}
-h1{color:#1877f2}
-.box{background:white;padding:20px;border-radius:15px;max-width:500px;margin:auto;box-shadow:0 2px 10px #ccc}
-input{width:90%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:10px}
-button{background:#1877f2;color:white;border:none;padding:15px 30px;border-radius:10px;font-size:18px;width:90%}
-.post{background:white;margin:20px auto;max-width:500px;padding:15px;border-radius:15px;box-shadow:0 2px 10px #ccc;text-align:left}
-.post img{width:100%;border-radius:10px}
-.num{background:#1877f2;color:white;padding:5px 12px;border-radius:20px;font-weight:bold}
-</style>
-</head>
-<body>
-<h1>📱 Zaka Social App</h1>
-<p>Share your moments with the world!</p>
-<div class="box">
-<input id="caption" placeholder="Write caption...">
-<input type="file" id="file" accept="image/*">
-<button onclick="post()">POST PICTURE</button>
-<p id="msg"></p>
+<div class="box"><h3>🔗 MY ZAKA LINKS</h3>
+<p><a href="https://zaka-social-app.vercel.app" target="_blank">🌍 LIVE ZAKA APP</a></p>
+<p><a href="https://github.com/mokgadiignatias66/Zaka-Social-App" target="_blank">🐙 GitHub Code</a></p>
+<p><a href="https://vercel.com/dashboard" target="_blank">▲ Vercel Deploy</a></p>
+<p><a href="https://console.firebase.google.com/project/zaka-social-app-feed2" target="_blank">🔥 Firebase</a></p>
+<p><a href="https://console.cloudinary.com" target="_blank">☁️ Cloudinary goccmxu6</a></p>
+<p><a href="https://dashboard.mux.com" target="_blank">🎬 Mux Video</a></p>
 </div>
-<h2>Feed</h2>
-<div id="feed"></div>
-<script>
-let posts = JSON.parse(localStorage.getItem('zakaPosts')||'[]');
-function show(){
-  let feed=document.getElementById('feed');
-  feed.innerHTML = posts.length==0 ? '<p>No posts yet</p>' : '';
-  posts.forEach(p=>{
-    feed.innerHTML += `<div class="post"><span class="num">Post #${p.num}</span><p>${p.caption}</p><img src="${p.img}"></div>`;
-  });
-}
-function post(){
-  let cap=document.getElementById('caption').value||'My post';
-  let file=document.getElementById('file').files[0];
-  if(!file){alert('Choose a picture first!');return;}
-  let reader=new FileReader();
-  reader.onload=function(e){
-    let num = posts.length+1;
-    posts.unshift({num:num,caption:cap,img:e.target.result});
-    localStorage.setItem('zakaPosts',JSON.stringify(posts));
-    document.getElementById('msg').innerText='Posted! 🎉 Post #'+num;
-    show();
-  };
-  reader.readAsDataURL(file);
-}
-show();
-</script>
-</body>
-</html>
