@@ -1,8 +1,20 @@
-<div class="box"><h3>🔗 MY ZAKA LINKS</h3>
-<p><a href="https://zaka-social-app.vercel.app" target="_blank">🌍 LIVE ZAKA APP</a></p>
-<p><a href="https://github.com/mokgadiignatias66/Zaka-Social-App" target="_blank">🐙 GitHub Code</a></p>
-<p><a href="https://vercel.com/dashboard" target="_blank">▲ Vercel Deploy</a></p>
-<p><a href="https://console.firebase.google.com/project/zaka-social-app-feed2" target="_blank">🔥 Firebase</a></p>
-<p><a href="https://console.cloudinary.com" target="_blank">☁️ Cloudinary goccmxu6</a></p>
-<p><a href="https://dashboard.mux.com" target="_blank">🎬 Mux Video</a></p>
-</div>
+
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZAKA SOCIAL</title>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore-compat.js"></script>
+<style>body{margin:0;font-family:Arial;background:#0F2F36;color:#fff;text-align:center}h1{color:#FFB03A}.box{background:#fff;color:#111;margin:14px;padding:16px;border-radius:18px}input{width:90%;padding:12px;margin:8px;border-radius:10px;border:2px solid #2EC4B6}button{background:#2EC4B6;color:#0F2F36;padding:14px;width:90%;border:none;border-radius:12px;font-weight:900}.gold{background:#FFB03A}.post{background:#fff;color:#111;margin:14px;padding:14px;border-radius:18px}.post img{width:100%;border-radius:12px}.logo{width:52px;height:52px;background:#2EC4B6;border-radius:50%;margin:10px auto;font-size:32px;font-weight:900;color:#FFB03A;border:3px solid #FFB03A;line-height:52px}</style></head><body>
+<div class="logo" id="logo">Z</div><h1>ZAKA SOCIAL</h1><p>Share your moments!</p>
+<div class="box"><h3>Login</h3><input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Password"><button onclick="login()">LOGIN</button><button class="gold" onclick="reg()">REGISTER</button><p id="user"></p></div>
+<div class="box"><h3>Post Photo</h3><input id="cap" placeholder="Write caption..."><input type="file" id="file"><button onclick="post()">POST PICTURE</button><p id="msg"></p></div>
+<div id="feed"></div>
+<div class="box"><h3>🔗 MY ZAKA LINKS</h3><p><a href="https://zaka-social-app.vercel.app">🌍 LIVE ZAKA</a></p><p><a href="https://github.com/mokgadiignatias66/Zaka-Social-App">🐙 GitHub</a></p><p><a href="https://vercel.com/dashboard">▲ Vercel</a></p><p><a href="https://console.firebase.google.com/project/zaka-social-app-feed2">🔥 Firebase</a></p><p><a href="https://console.cloudinary.com">☁️ Cloudinary goccmxu6</a></p><p><a href="https://dashboard.mux.com">🎬 Mux</a></p></div>
+<script>
+const firebaseConfig={apiKey:"AIzaSyCeNy9fW5o9d0_H-bTtPxHB8Un4ggWyCe4",authDomain:"zaka-social-app-feed2.firebaseapp.com",projectId:"zaka-social-app-feed2",storageBucket:"zaka-social-app-feed2.firebasestorage.app",messagingSenderId:"801225043163",appId:"1:801225043163:web:470f09492ee1f9d92c30fe"};
+firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore();
+auth.onAuthStateChanged(u=>{user.innerText=u?u.email:"Not logged in";load()});
+function login(){auth.signInWithEmailAndPassword(email.value,pass.value).catch(e=>alert(e.message))}
+function reg(){auth.createUserWithEmailAndPassword(email.value,pass.value).catch(e=>alert(e.message))}
+async function post(){let f=file.files[0];if(!f)return alert("Choose photo");msg.innerText="Uploading...";let fd=new FormData();fd.append("file",f);fd.append("upload_preset","zaka_unsigned");let r=await fetch("https://api.cloudinary.com/v1_1/goccmxu6/image/upload",{method:"POST",body:fd});let d=await r.json();await db.collection("posts").add({caption:cap.value,img:d.secure_url,owner:auth.currentUser.email,status:"approved",t:Date.now()});msg.innerText="Posted! 🎉"}
+function load(){db.collection("posts").orderBy("t","desc").onSnapshot(s=>{feed.innerHTML="";s.forEach(doc=>{let p=doc.data();feed.innerHTML+=`<div class="post"><b>${p.caption}</b><br><img src="${p.img}"></div>`})})}
+</script></body></html>
