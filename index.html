@@ -48,16 +48,13 @@ a{color:#2EC4B6;font-weight:900;text-decoration:none}
 
 <script>
 const firebaseConfig={apiKey:"AIzaSyCeNy9fW5o9d0_H-bTtPxHB8Un4ggWyCe4",authDomain:"zaka-social-app-feed2.firebaseapp.com",projectId:"zaka-social-app-feed2",storageBucket:"zaka-social-app-feed2.firebasestorage.app",messagingSenderId:"801225043163",appId:"1:801225043163:web:470f09492ee1f9d92c30fe"};
-firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore();
+firebase.initializeApp(firebaseConfig);var auth=firebase.auth(),db=firebase.firestore();
 auth.onAuthStateChanged(u=>{user.innerText=u?"✅ Logged in to Zaka Social App: "+u.email:"Not logged in to Zaka Social App";if(u)ava.innerText=u.email[0].toUpperCase();load()});
 function login(){auth.signInWithEmailAndPassword(email.value,pass.value).then(()=>alert("Logged in to Zaka Social App! 🎉")).catch(e=>alert(e.message))}
 function reg(){auth.createUserWithEmailAndPassword(email.value,pass.value).then(()=>alert("Registered on Zaka Social App! 🎉")).catch(e=>alert(e.message))}
 async function emailLogin(){
 if(!email.value)return alert("Type your email first boss!");
 try{await auth.sendSignInLinkToEmail(email.value,{url:location.href,handleCodeInApp:true});localStorage.setItem("zakaEmail",email.value);alert("Check your email boss! Tap link to login to Zaka Social App 📧🔥");}catch(e){alert(e.message)}}
-if(auth.isSignInWithEmailLink(location.href)){
-let em=localStorage.getItem("zakaEmail")||prompt("Type your email again boss:");
-auth.signInWithEmailLink(em,location.href).then(()=>alert("Logged in to Zaka Social App! 🎉")).catch(e=>alert(e.message));}
 async function post(){
 if(!auth.currentUser)return alert("LOGIN FIRST boss! Zaka Social App needs email login!");
 let f=file.files[0];if(!f)return alert("Choose photo first boss!");
@@ -70,4 +67,5 @@ await db.collection("posts").add({caption:cap.value,img:d.secure_url,owner:auth.
 msg.innerText="Posted on Zaka Social App! 🎉🔥";cap.value="";file.value="";
 }catch(e){msg.innerText="Error: "+e.message}}
 function load(){db.collection("posts").orderBy("t","desc").onSnapshot(s=>{feed.innerHTML="<h3 style='text-align:center;color:#FFB03A'>🔥 ZAKA SOCIAL APP LIVE FEED</h3>";s.forEach(doc=>{let p=doc.data();feed.innerHTML+=`<div class="post"><b style="color:#FFB03A">${p.owner||"Zaka Social App User"}</b><br>${p.caption}<img src="${p.img}"></div>`})})}
+setTimeout(()=>{try{if(auth.isSignInWithEmailLink(location.href)){let em=localStorage.getItem("zakaEmail")||prompt("Type your email again boss:");auth.signInWithEmailLink(em,location.href).then(()=>alert("Logged in to Zaka Social App! 🎉")).catch(e=>alert(e.message));}}catch(e){console.log(e)}},1500);
 </script></body></html>
