@@ -1,20 +1,73 @@
-
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZAKA SOCIAL</title>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zaka Social App</title>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore-compat.js"></script>
-<style>body{margin:0;font-family:Arial;background:#0F2F36;color:#fff;text-align:center}h1{color:#FFB03A}.box{background:#fff;color:#111;margin:14px;padding:16px;border-radius:18px}input{width:90%;padding:12px;margin:8px;border-radius:10px;border:2px solid #2EC4B6}button{background:#2EC4B6;color:#0F2F36;padding:14px;width:90%;border:none;border-radius:12px;font-weight:900}.gold{background:#FFB03A}.post{background:#fff;color:#111;margin:14px;padding:14px;border-radius:18px}.post img{width:100%;border-radius:12px}.logo{width:52px;height:52px;background:#2EC4B6;border-radius:50%;margin:10px auto;font-size:32px;font-weight:900;color:#FFB03A;border:3px solid #FFB03A;line-height:52px}</style></head><body>
-<div class="logo" id="logo">Z</div><h1>ZAKA SOCIAL</h1><p>Share your moments!</p>
-<div class="box"><h3>Login</h3><input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Password"><button onclick="login()">LOGIN</button><button class="gold" onclick="reg()">REGISTER</button><p id="user"></p></div>
-<div class="box"><h3>Post Photo</h3><input id="cap" placeholder="Write caption..."><input type="file" id="file"><button onclick="post()">POST PICTURE</button><p id="msg"></p></div>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0a0a0a;color:#fff}
+.top{background:#111;padding:14px;text-align:center;border-bottom:3px solid #FFB03A}.logo{font-size:26px;font-weight:900;color:#FFB03A}.logo span{color:#2EC4B6}
+.card{background:#1a1a1a;margin:14px;padding:16px;border-radius:20px;border:1px solid #333}
+.profile{text-align:center}.ava{width:90px;height:90px;border-radius:50%;background:linear-gradient(45deg,#FFB03A,#2EC4B6);margin:0 auto;font-size:38px;font-weight:900;line-height:90px;color:#000}
+.stats{display:flex;justify-content:space-around;margin:12px 0;color:#FFB03A;font-weight:900}
+input{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:2px solid #2EC4B6;background:#000;color:#fff}
+button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:12px;font-weight:900;background:#2EC4B6;color:#000}
+.gold{background:#FFB03A}.dark{background:#333;color:#fff}
+.post{background:#1a1a1a;margin:14px;padding:14px;border-radius:20px}.post img{width:100%;border-radius:14px;margin-top:8px}
+a{color:#2EC4B6;font-weight:900;text-decoration:none}
+</style></head><body>
+<div class="top"><div class="logo">ZAKA <span>SOCIAL APP</span> 🟡🟢</div><p>Welcome to Zaka Social App • Share • Shop • Wallet</p></div>
+
+<div class="card profile"><div class="ava" id="ava">Z</div><h2>Zaka Social App</h2><p style="color:#FFB03A">Thabo Mokoena • @thabo • Soweto 🇿🇦</p>
+<div class="stats"><div>8.1K<br><small style="color:#fff">Followers</small></div><div>2.4K<br><small style="color:#fff">Following</small></div><div>128<br><small style="color:#fff">Posts</small></div></div>
+<button class="gold">My Shop 🛍️ • Zaka Social App</button><button>My Wallet 💰 • Zaka Social App</button><button class="dark">ZAKA SOCIAL APP • SMALL BUSINESS</button>
+<p id="user" style="color:#2EC4B6;font-weight:900">Not logged in to Zaka Social App</p></div>
+
+<div class="card"><h3>🔐 Zaka Social App - Login with Email</h3>
+<input id="email" placeholder="Enter your email e.g. you@gmail.com">
+<input id="pass" type="password" placeholder="Password (if you have one)">
+<button onclick="emailLogin()">📧 SEND LOGIN LINK TO MY EMAIL</button>
+<button onclick="login()">LOGIN with Email + Password</button>
+<button class="gold" onclick="reg()">REGISTER on Zaka Social App</button>
+<p style="color:#aaa;font-size:13px">No password? Use SEND LOGIN LINK - we email you, tap link, you are in!</p></div>
+
+<div class="card"><h3>📸 Post on Zaka Social App</h3>
+<input id="cap" placeholder="Write caption... e.g. Hello Zaka Social App! 🔥">
+<input type="file" id="file" accept="image/*">
+<button onclick="post()">POST PICTURE to Zaka Social App</button><p id="msg"></p></div>
+
 <div id="feed"></div>
-<div class="box"><h3>🔗 MY ZAKA LINKS</h3><p><a href="https://zaka-social-app.vercel.app">🌍 LIVE ZAKA</a></p><p><a href="https://github.com/mokgadiignatias66/Zaka-Social-App">🐙 GitHub</a></p><p><a href="https://vercel.com/dashboard">▲ Vercel</a></p><p><a href="https://console.firebase.google.com/project/zaka-social-app-feed2">🔥 Firebase</a></p><p><a href="https://console.cloudinary.com">☁️ Cloudinary goccmxu6</a></p><p><a href="https://dashboard.mux.com">🎬 Mux</a></p></div>
+
+<div class="card"><h3>🔗 ZAKA SOCIAL APP LINKS</h3>
+<p><a href="https://zaka-social-app.vercel.app" target="_blank">🌍 Zaka Social App LIVE</a></p>
+<p><a href="https://github.com/mokgadiignatias66/Zaka-Social-App" target="_blank">🐙 Zaka Social App GitHub</a></p>
+<p><a href="https://vercel.com/dashboard" target="_blank">▲ Zaka Social App Vercel</a></p>
+<p><a href="https://console.firebase.google.com/project/zaka-social-app-feed2" target="_blank">🔥 Zaka Social App Firebase</a></p>
+<p><a href="https://console.cloudinary.com" target="_blank">☁️ Zaka Social App Cloudinary goccmxu6</a></p>
+<p><a href="https://dashboard.mux.com" target="_blank">🎬 Zaka Social App Mux</a></p></div>
+
+<div class="card" style="text-align:center"><b style="color:#FFB03A">ZAKA SOCIAL APP</b><br><small>Made with ❤️ in Soweto • © 2026 Zaka Social App</small></div>
+
 <script>
 const firebaseConfig={apiKey:"AIzaSyCeNy9fW5o9d0_H-bTtPxHB8Un4ggWyCe4",authDomain:"zaka-social-app-feed2.firebaseapp.com",projectId:"zaka-social-app-feed2",storageBucket:"zaka-social-app-feed2.firebasestorage.app",messagingSenderId:"801225043163",appId:"1:801225043163:web:470f09492ee1f9d92c30fe"};
 firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore();
-auth.onAuthStateChanged(u=>{user.innerText=u?u.email:"Not logged in";load()});
-function login(){auth.signInWithEmailAndPassword(email.value,pass.value).catch(e=>alert(e.message))}
-function reg(){auth.createUserWithEmailAndPassword(email.value,pass.value).catch(e=>alert(e.message))}
-async function post(){let f=file.files[0];if(!f)return alert("Choose photo");msg.innerText="Uploading...";let fd=new FormData();fd.append("file",f);fd.append("upload_preset","zaka_unsigned");let r=await fetch("https://api.cloudinary.com/v1_1/goccmxu6/image/upload",{method:"POST",body:fd});let d=await r.json();await db.collection("posts").add({caption:cap.value,img:d.secure_url,owner:auth.currentUser.email,status:"approved",t:Date.now()});msg.innerText="Posted! 🎉"}
-function load(){db.collection("posts").orderBy("t","desc").onSnapshot(s=>{feed.innerHTML="";s.forEach(doc=>{let p=doc.data();feed.innerHTML+=`<div class="post"><b>${p.caption}</b><br><img src="${p.img}"></div>`})})}
+auth.onAuthStateChanged(u=>{user.innerText=u?"✅ Logged in to Zaka Social App: "+u.email:"Not logged in to Zaka Social App";if(u)ava.innerText=u.email[0].toUpperCase();load()});
+function login(){auth.signInWithEmailAndPassword(email.value,pass.value).then(()=>alert("Logged in to Zaka Social App! 🎉")).catch(e=>alert(e.message))}
+function reg(){auth.createUserWithEmailAndPassword(email.value,pass.value).then(()=>alert("Registered on Zaka Social App! 🎉")).catch(e=>alert(e.message))}
+async function emailLogin(){
+if(!email.value)return alert("Type your email first boss!");
+try{await auth.sendSignInLinkToEmail(email.value,{url:location.href,handleCodeInApp:true});localStorage.setItem("zakaEmail",email.value);alert("Check your email boss! Tap link to login to Zaka Social App 📧🔥");}catch(e){alert(e.message)}}
+if(auth.isSignInWithEmailLink(location.href)){
+let em=localStorage.getItem("zakaEmail")||prompt("Type your email again boss:");
+auth.signInWithEmailLink(em,location.href).then(()=>alert("Logged in to Zaka Social App! 🎉")).catch(e=>alert(e.message));}
+async function post(){
+if(!auth.currentUser)return alert("LOGIN FIRST boss! Zaka Social App needs email login!");
+let f=file.files[0];if(!f)return alert("Choose photo first boss!");
+msg.innerText="Uploading to Zaka Social App... ⏳";
+try{
+let fd=new FormData();fd.append("file",f);fd.append("upload_preset","zaka_unsigned");
+let r=await fetch("https://api.cloudinary.com/v1_1/goccmxu6/image/upload",{method:"POST",body:fd});
+let d=await r.json();if(!d.secure_url)throw new Error(d.error?.message||"Cloudinary error");
+await db.collection("posts").add({caption:cap.value,img:d.secure_url,owner:auth.currentUser.email,t:Date.now()});
+msg.innerText="Posted on Zaka Social App! 🎉🔥";cap.value="";file.value="";
+}catch(e){msg.innerText="Error: "+e.message}}
+function load(){db.collection("posts").orderBy("t","desc").onSnapshot(s=>{feed.innerHTML="<h3 style='text-align:center;color:#FFB03A'>🔥 ZAKA SOCIAL APP LIVE FEED</h3>";s.forEach(doc=>{let p=doc.data();feed.innerHTML+=`<div class="post"><b style="color:#FFB03A">${p.owner||"Zaka Social App User"}</b><br>${p.caption}<img src="${p.img}"></div>`})})}
 </script></body></html>
